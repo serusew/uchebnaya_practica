@@ -2,7 +2,7 @@
 
 Тема: проектирование REST API проекта «Дедлайны колледжа».
 
-- `УП01_ПР_2_Рощинина.docx` — отчёт.
-- `docs/api.md` — контракт API.
-- `postman/Дедлайны колледжа.postman_collection.json` — коллекция запросов.
-- `data/events.json` — данные событий.
+- `УП01_ПР_2_Рощинина.docx` - отчёт.
+- `docs/api.md` - контракт API.
+- `postman/Дедлайны колледжа.postman_collection.json` - коллекция запросов.
+- `data/events.json` - данные событий.
