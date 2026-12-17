@@ -1,0 +1,114 @@
+{
+  "info": {
+    "_postman_id": "3f88fbac-005a-4af0-889d-f9cb97fe3314",
+    "name": "Дедлайны колледжа — REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Получить список событий",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/events",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "events"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Получить событие по id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/events/evt-001",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "events",
+            "evt-001"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Создать событие",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Лабораторная работа по API\",\n  \"subject\": \"Разработка программных модулей\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2026-12-27T18:00:00+08:00\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/events",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "events"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Изменить статус события",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"done\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/events/evt-001",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "events",
+            "evt-001"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
