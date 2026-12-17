@@ -1,0 +1,42 @@
+{
+  "info": {
+    "_postman_id": "5e2789b1-f137-4a81-aeb0-e0de09a30128",
+    "name": "Практическая работа 3 — GET события",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Список событий — 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/events",
+          "host": ["{{baseUrl}}"],
+          "path": ["events"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Неизвестное событие — 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/events/evt-999",
+          "host": ["{{baseUrl}}"],
+          "path": ["events", "evt-999"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
