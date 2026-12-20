@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Практическая работа 4 — события",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:3002" }
+  ],
+  "item": [
+    {
+      "name": "Создать событие 201",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Подготовить отчёт по практике\",\n  \"subject\": \"Разработка программных модулей\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2026-12-25T18:00:00+08:00\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/events"
+      },
+      "response": []
+    },
+    {
+      "name": "Неверные данные 400",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"subject\": \"Разработка программных модулей\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2026-12-25T18:00:00+08:00\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/events"
+      },
+      "response": []
+    },
+    {
+      "name": "Список событий 200",
+      "request": { "method": "GET", "url": "{{baseUrl}}/events" },
+      "response": []
+    }
+  ]
+}
