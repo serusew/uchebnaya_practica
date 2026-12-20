@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "Практическая работа 5 — изменение события",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:3003" }
+  ],
+  "item": [
+    {
+      "name": "Изменить срок 200",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"dueAt\": \"2027-01-15T18:00:00+08:00\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/events/evt-001"
+      },
+      "response": []
+    },
+    {
+      "name": "Завершить событие 200",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"done\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/events/evt-001"
+      },
+      "response": []
+    },
+    {
+      "name": "Проверить событие 200",
+      "request": { "method": "GET", "url": "{{baseUrl}}/events/evt-001" },
+      "response": []
+    },
+    {
+      "name": "Пустое изменение 400",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/events/evt-001"
+      },
+      "response": []
+    },
+    {
+      "name": "Неизвестное событие 404",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"status\": \"done\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/events/evt-999"
+      },
+      "response": []
+    }
+  ]
+}
