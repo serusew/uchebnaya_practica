@@ -1,0 +1,20 @@
+{
+  "info": {
+    "name": "Практическая работа 8 — создание события",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:3006"}],
+  "item": [{
+    "name": "Создать событие",
+    "request": {
+      "method": "POST",
+      "header": [{"key": "Content-Type", "value": "application/json"}],
+      "url": "{{baseUrl}}/events",
+      "body": {
+        "mode": "raw",
+        "raw": "{\n  \"title\": \"Подготовить презентацию\",\n  \"subject\": \"Разработка программных модулей\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2027-01-25T18:00:00+08:00\"\n}",
+        "options": {"raw": {"language": "json"}}
+      }
+    }
+  }]
+}
