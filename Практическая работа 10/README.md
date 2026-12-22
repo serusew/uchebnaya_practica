@@ -28,4 +28,4 @@ Python, стандартные модули http.server, urllib, json и Tkinter
 
 ## Репозиторий
 
-Коммит проекта .
+Коммит проекта: https://github.com/serusew/uchebnaya_practica/commit/13ec6ee54e8da313910a54ea4328c5be7297561d .
