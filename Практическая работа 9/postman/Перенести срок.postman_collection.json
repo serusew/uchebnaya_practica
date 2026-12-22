@@ -1,0 +1,20 @@
+{
+  "info": {
+    "name": "Практическая работа 9 — перенос срока",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:3007"}],
+  "item": [{
+    "name": "Перенести срок",
+    "request": {
+      "method": "PATCH",
+      "header": [{"key": "Content-Type", "value": "application/json"}],
+      "url": "{{baseUrl}}/events/evt-001",
+      "body": {
+        "mode": "raw",
+        "raw": "{\n  \"dueAt\": \"2027-02-05T18:00:00+08:00\"\n}",
+        "options": {"raw": {"language": "json"}}
+      }
+    }
+  }]
+}
