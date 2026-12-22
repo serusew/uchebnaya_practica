@@ -1,0 +1,35 @@
+{
+  "info": {
+    "name": "Практическая работа 6 — хранение событий",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:3004" },
+    { "key": "eventId", "value": "evt-004" }
+  ],
+  "item": [
+    {
+      "name": "Создать событие",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Подготовить отчёт по практике\",\n  \"subject\": \"Разработка программных модулей\",\n  \"type\": \"assignment\",\n  \"dueAt\": \"2027-01-15T18:00:00+08:00\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/events"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) {", "  pm.collectionVariables.set('eventId', pm.response.json().id);", "}"] } }]
+    },
+    {
+      "name": "Изменить событие",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"done\",\n  \"dueAt\": \"2027-01-20T18:00:00+08:00\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/events/{{eventId}}"
+      }
+    },
+    {
+      "name": "Прочитать событие",
+      "request": { "method": "GET", "url": "{{baseUrl}}/events/{{eventId}}" }
+    }
+  ]
+}
